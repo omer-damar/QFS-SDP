@@ -1,0 +1,17 @@
+dataset,n_top,count_2of4_weka,count_3of4_weka,count_4of4_weka,count_2of4_ours,count_3of4_ours,count_4of4_ours,votes_identical
+CM1,20,20,20,19,20,20,19,True
+CM1,15,16,13,11,16,13,11,True
+CM1,10,11,9,5,11,9,5,True
+CM1,5,6,4,1,6,4,1,True
+JM1,20,21,20,18,21,20,18,True
+JM1,15,18,13,9,18,13,9,True
+JM1,10,14,7,1,14,7,1,True
+JM1,5,6,1,0,6,1,0,True
+KC1,20,20,20,19,20,20,19,True
+KC1,15,18,14,8,18,14,8,True
+KC1,10,14,6,2,14,6,2,True
+KC1,5,7,1,0,7,1,0,True
+PC1,20,20,20,19,20,20,19,True
+PC1,15,15,14,11,15,14,11,True
+PC1,10,10,10,4,10,10,4,True
+PC1,5,5,4,2,5,4,2,True

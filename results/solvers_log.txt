@@ -1,0 +1,23 @@
+﻿[solvers] QAOA study 10 qubits done
+[solvers] QAOA study 12 qubits done
+[solvers] SA vs exact promise/CM1 done
+[solvers] SA vs exact promise/KC1 done
+[solvers] SA vs exact promise/PC1 done
+[solvers] SA vs exact promise/JM1 done
+[solvers] SA vs exact mdp_clean_d2/KC1 done
+[solvers] SA vs exact mdp_clean_d2/JM1 done
+[solvers] report written
+ n_qubits        solver_label  optimal_share  mean_gap  mean_time_s  p_opt  amplification  approx_ratio
+       10         brute_force            1.0       0.0       0.0003 1.0000        1024.00           NaN
+       10 simulated_annealing            1.0       0.0       0.0162    NaN            NaN           NaN
+       10            QAOA p=1            1.0       0.0       4.5860 0.0079           8.05        0.5910
+       10            QAOA p=2            1.0       0.0       5.9584 0.0268          27.45        0.7080
+       10            QAOA p=3            1.0       0.0       6.9598 0.0247          25.25        0.7136
+       12         brute_force            1.0       0.0       0.0013 1.0000        4096.00           NaN
+       12 simulated_annealing            1.0       0.0       0.0221    NaN            NaN           NaN
+       12            QAOA p=1            1.0       0.0       6.0591 0.0044          18.20        0.4165
+       12            QAOA p=2            1.0       0.0       9.3650 0.0069          28.40        0.2159
+       12            QAOA p=3            1.0       0.0      11.0488 0.0099          40.40        0.5599
+     version  problems  same_set  mean_gap  max_gap  time_sa_s  time_bf_s
+mdp_clean_d2         6       1.0       0.0      0.0    0.02219    2.02066
+     promise        12       1.0       0.0      0.0    0.01965    2.00794

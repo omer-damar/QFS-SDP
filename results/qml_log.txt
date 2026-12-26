@@ -1,0 +1,33 @@
+﻿[qml] CM1 vqc: AUC=0.642 fit=22.4s
+[qml] CM1 random_forest: AUC=0.711 fit=0.8s
+[qml] CM1 logistic_regression: AUC=0.677 fit=0.5s
+[qml] CM1 naive_bayes: AUC=0.632 fit=0.5s
+[qml] PC1 vqc: AUC=0.790 fit=42.3s
+[qml] PC1 random_forest: AUC=0.815 fit=0.7s
+[qml] PC1 logistic_regression: AUC=0.805 fit=0.4s
+[qml] PC1 naive_bayes: AUC=0.789 fit=0.4s
+[qml] KC1 vqc: AUC=0.691 fit=36.6s
+[qml] KC1 random_forest: AUC=0.659 fit=0.4s
+[qml] KC1 logistic_regression: AUC=0.691 fit=0.1s
+[qml] KC1 naive_bayes: AUC=0.692 fit=0.1s
+[qml] JM1 vqc: AUC=0.690 fit=34.0s
+[qml] JM1 random_forest: AUC=0.631 fit=0.6s
+[qml] JM1 logistic_regression: AUC=0.696 fit=0.3s
+[qml] JM1 naive_bayes: AUC=0.657 fit=0.3s
+dataset          classifier    auc  auc_std    mcc    pd_     pf     gm  fit_time_s
+    CM1                 vqc 0.6422   0.0557 0.1635 0.4905 0.2715 0.3224     22.4486
+    CM1       random_forest 0.7110   0.0570 0.2212 0.3714 0.1277 0.3300      0.7787
+    CM1 logistic_regression 0.6769   0.0709 0.2125 0.5905 0.2954 0.3661      0.5380
+    CM1         naive_bayes 0.6319   0.1026 0.1733 0.4810 0.2574 0.3223      0.5130
+    PC1                 vqc 0.7899   0.0508 0.2629 0.7344 0.2917 0.3675     42.3099
+    PC1       random_forest 0.8148   0.0341 0.2688 0.3959 0.0856 0.3370      0.6637
+    PC1 logistic_regression 0.8047   0.0530 0.2344 0.6479 0.2577 0.3419      0.4105
+    PC1         naive_bayes 0.7894   0.0435 0.2424 0.5856 0.2128 0.3407      0.4084
+    KC1                 vqc 0.6913   0.0199 0.2369 0.5755 0.3143 0.4706     36.6418
+    KC1       random_forest 0.6589   0.0211 0.2067 0.4231 0.2131 0.4122      0.3917
+    KC1 logistic_regression 0.6907   0.0203 0.2370 0.5565 0.2954 0.4658      0.1348
+    KC1         naive_bayes 0.6916   0.0156 0.2402 0.3728 0.1498 0.4129      0.1362
+    JM1                 vqc 0.6898   0.0094 0.1907 0.6301 0.4324 0.4310     33.9681
+    JM1       random_forest 0.6306   0.0199 0.1467 0.3632 0.2100 0.3381      0.5532
+    JM1 logistic_regression 0.6958   0.0079 0.2495 0.4808 0.2100 0.4258      0.2950
+    JM1         naive_bayes 0.6571   0.0185 0.2274 0.2546 0.0768 0.3445      0.2919

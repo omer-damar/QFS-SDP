@@ -1,0 +1,6 @@
+method,rank_diff,z,p,p_holm,significant
+rfe,2.0833,2.7277,0.0064,0.0319,True
+relieff,1.0,1.3093,0.1904,0.7617,False
+mutual_info,0.9167,1.2002,0.2301,0.7617,False
+mvfs,0.8333,1.0911,0.2752,0.7617,False
+all_features,0.6667,0.8729,0.3827,0.7617,False

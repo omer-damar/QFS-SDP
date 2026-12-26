@@ -1,0 +1,26 @@
+# Üst düzey bağımlılıklar. Sabitlenmiş sürümler: requirements.txt (pip freeze ile üretilir).
+numpy
+pandas
+scipy
+scikit-learn
+imbalanced-learn
+skrebate
+pyyaml
+matplotlib
+seaborn
+scikit-posthocs
+dwave-neal
+dimod
+qiskit
+qiskit-aer
+qiskit-algorithms
+qiskit-optimization
+jupyter
+pytest
+ruff
+pennylane
+pypdf
+pypdfium2
+radon
+lizard
+streamlit

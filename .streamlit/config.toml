@@ -1,0 +1,34 @@
+# Uygulama yalnızca bu bilgisayarda çalışır; kullanım istatistiği gönderilmez.
+[browser]
+gatherUsageStats = false
+
+[server]
+headless = true
+address = "localhost"
+port = 8501
+maxUploadSize = 200
+
+# Görünüm Apple'ın tasarım kılavuzuna göre (gri zemin, beyaz paneller, sistem yazı tipi); vurgu
+# renkleri petrol yeşili ve kiremit. Yazı tipleri Windows'ta kurulu gelir.
+[theme]
+base = "light"
+primaryColor = "#0F766E"
+backgroundColor = "#F2F2F7"
+secondaryBackgroundColor = "#EEEEF0"
+textColor = "#1D1D1F"
+linkColor = "#0F766E"
+borderColor = "#E5E5EA"
+showWidgetBorder = false
+font = "-apple-system, BlinkMacSystemFont, 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif"
+headingFont = "-apple-system, BlinkMacSystemFont, 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif"
+codeFont = "ui-monospace, 'Cascadia Mono', Consolas, monospace"
+baseFontSize = 16
+baseRadius = "12px"
+buttonRadius = "12px"
+headingFontWeights = 700
+dataframeHeaderBackgroundColor = "#F5F5F7"
+dataframeBorderColor = "#E5E5EA"
+chartCategoricalColors = ["#0F766E", "#C2410C", "#3E4C59", "#D97706", "#9AA5B1"]
+
+[client]
+toolbarMode = "viewer"

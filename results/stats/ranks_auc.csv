@@ -1,0 +1,7 @@
+fs_method,avg_rank
+all_features,2.5
+qfs,2.8333333333333335
+mutual_info,3.1666666666666665
+mvfs,3.6666666666666665
+relieff,4.083333333333333
+rfe,4.75

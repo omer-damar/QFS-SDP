@@ -1,0 +1,13 @@
+﻿[replication] CM1 A1 done (870 rows)
+[replication] CM1 A2 done (861 rows)
+[replication] KC1 A1 done (840 rows)
+[replication] KC1 A2 done (831 rows)
+[replication] PC1 A1 done (870 rows)
+[replication] PC1 A2 done (867 rows)
+[replication] JM1 A1 done (840 rows)
+[replication] JM1 A2 done (840 rows)
+[replication] ours - paper (gm_w): 
+            mean  <lambda_0>  count
+protocol                           
+A1       -0.0055      0.0067    300
+A2       -0.0056      0.0072    300

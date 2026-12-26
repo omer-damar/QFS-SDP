@@ -1,0 +1,10 @@
+# Ham veri bayt bayt korunur (SHA-256 doğrulaması için)
+*.arff -text
+*.pdf binary
+# Dış kaynak dosyaları da değiştirilmeden korunur
+examples_external/c/* -text
+examples_external/java/* -text
+# .bat dosyaları ZIP indirmede de CRLF kalsın
+*.bat -text
+*.png binary
+*.ico binary

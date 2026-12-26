@@ -1,0 +1,9 @@
+measure,ours,nasa_promise
+files,24.0,
+functions / modules,203.0,14601
+median loc,11.0,20.0
+median v(g),3.0,3.0
+max v(g),17.0,470.0
+share with v(g) > 10 (%),5.911330049261084,12.868981576604341
+mean maintainability index,57.66232568410172,
+cross-project AUC (min-max),,0.69-0.79

@@ -1,0 +1,5 @@
+dil,kod,karşılaştırılan,aynı,bağımsız ölçüm,PMD kurallarıyla aynı,oran (%)
+C,örnek (qubo_solver.c),8,8,GCC kontrol akış grafiği (M = E − N + 2),,100.0
+C,dış kod (cJSON.c),113,101,GCC kontrol akış grafiği (M = E − N + 2),,89.4
+Java,örnek (QuboSolver.java),8,7,PMD 7.30 CyclomaticComplexity,8.0,87.5
+Java,dış kod (Commons Lang 3.17),4060,3661,PMD 7.30 CyclomaticComplexity,4023.0,90.2

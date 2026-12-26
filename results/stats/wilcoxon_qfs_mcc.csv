@@ -1,0 +1,6 @@
+method,mean_diff,wins,losses,p,p_holm
+rfe,0.0201,10,2,0.021,0.105
+relieff,0.0168,9,3,0.0522,0.209
+mvfs,0.0163,7,5,0.2036,0.6108
+mutual_info,0.0116,8,4,0.2334,0.6108
+all_features,0.0039,7,5,0.4697,0.6108

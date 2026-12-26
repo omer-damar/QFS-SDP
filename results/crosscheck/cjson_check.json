@@ -1,0 +1,7 @@
+{
+  "compiled_with": "-std=c99 -O2 -Wall -Wextra -Wpedantic -Werror",
+  "program_ok": true,
+  "roundtrip_k": 4,
+  "built_selected": 4,
+  "output": "{\"dataset\":\"CM1\",\"k\":4,\"alpha\":0.98438,\"metrics\":[\"CALL_PAIRS\",\"LOC_COMMENTS\",\"DESIGN_DENSITY\",\"NUM_UNIQUE_OPERANDS\"],\"optimal\":true,\"note\":null}\n{\"solver\":\"simulated_annealing\",\"energy\":-0.13487,\"selected\":[\"CALL_PAIRS\",\"LOC_COMMENTS\",\"DESIGN_DENSITY\",\"NUM_UNIQUE_OPERANDS\"]}\nOK"
+}

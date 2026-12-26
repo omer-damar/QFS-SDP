@@ -1,0 +1,213 @@
+/* QFS-SDP app styling, after Apple's Human Interface Guidelines: grouped grey page, white rounded
+   panels, segmented controls, filled fields, system font, quiet shadows. Accent colours are the
+   slide deck's (teal and rust); the dark masthead keeps the deck's serif title. All fonts ship
+   with Windows (no internet needed). */
+:root {
+  --ink: #1D1D1F; --ink-2: #3A3A3C; --muted: #6E6E73; --faint: #8E8E93;
+  --line: #E5E5EA; --paper: #FFFFFF; --page: #F2F2F7; --fill: #EEEEF0; --inset: #F5F5F7;
+  --track: rgba(118, 118, 128, .16);
+  --teal: #0F766E; --teal-soft: #E3F1EF; --rust: #C2410C; --amber: #B45309; --amber-soft: #FBF1E1;
+  --serif: Cambria, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --display: -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Display', 'Segoe UI', system-ui,
+    sans-serif;
+  --mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 28px rgba(0, 0, 0, .05);
+  --lift: 0 1px 2px rgba(0, 0, 0, .12), 0 3px 8px rgba(0, 0, 0, .06);
+  --r-panel: 22px; --r-tile: 18px; --r-field: 12px;
+}
+
+/* ---- Streamlit chrome: no toolbar strip, centred readable column */
+[data-testid="stHeader"], [data-testid="stDecoration"], [data-testid="stToolbar"],
+[data-testid="stElementToolbar"] { display: none !important; }
+.block-container { padding-top: 1.6rem; padding-bottom: 3rem; max-width: 1240px; }
+.stApp { -webkit-font-smoothing: antialiased; }
+
+/* ---- masthead (dark, the deck's serif title) */
+.qx-mast {
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2.5rem;
+  padding: 2.3rem 2.6rem 2.2rem; border-radius: 26px; color: #F5F7FA;
+  background: radial-gradient(120% 160% at 100% 0%, #1E4A4C 0%, #1F2933 52%, #1A222B 100%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .06), 0 18px 40px rgba(31, 41, 51, .18); margin-bottom: 1.5rem;
+}
+.qx-eyebrow {
+  font-family: var(--display); font-size: .76rem; font-weight: 600; letter-spacing: .14em;
+  text-transform: uppercase; color: #7FD1C7;
+}
+.qx-title {
+  font-family: var(--serif); font-weight: 700; font-size: 2.4rem; line-height: 1.12;
+  margin: .55rem 0 .7rem; color: #FFFFFF;
+}
+.qx-sub { font-size: 1.04rem; line-height: 1.5; color: #C9D2DB; max-width: 44ch; margin: 0; }
+.qx-people { margin-top: 1.25rem; font-size: .9rem; color: #9FB0BF; line-height: 1.5; }
+.qx-people b { color: #E4E9EE; font-weight: 600; }
+.qx-mast-r { display: flex; flex-direction: column; justify-content: center; gap: .9rem; }
+.qx-eq {
+  font-family: var(--serif); font-size: 1.32rem; color: #F5F7FA; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+}
+.qx-eq .r { color: #7FD1C7; } .qx-eq .p { color: #F4A26B; }
+.qx-cap { font-family: var(--display); font-size: .78rem; letter-spacing: .03em; color: #9FB0BF; }
+.qx-cap b { color: #E4E9EE; font-weight: 600; }
+
+/* ---- the signature: a QUBO solution x in {0,1}^n, one cell per metric */
+.qx-bits { display: flex; flex-wrap: wrap; gap: 5px; }
+.qx-bit {
+  width: 22px; height: 30px; border-radius: 6px; display: flex; align-items: flex-end;
+  justify-content: center; font-family: var(--display); font-size: .7rem; padding-bottom: 2px;
+  border: 1px solid; box-sizing: border-box; font-variant-numeric: tabular-nums;
+}
+.qx-mast .qx-bit { background: rgba(255, 255, 255, .04); border-color: rgba(255, 255, 255, .16);
+  color: rgba(255, 255, 255, .38); }
+.qx-mast .qx-bit.on { background: #14A394; border-color: #14A394; color: #062A27; }
+.qx-mast .qx-bits.idle .qx-bit { animation: qx-pulse 2.8s ease-in-out infinite; }
+@keyframes qx-pulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+.qx-card .qx-bit { width: 24px; height: 32px; background: var(--paper); border-color: var(--line);
+  color: var(--faint); }
+.qx-card .qx-bit.on { background: var(--teal); border-color: var(--teal); color: #FFFFFF; }
+
+/* ---- navigation: tabs as a numbered segmented control (Streamlit 1.68 renders react-aria tabs) */
+.stTabs [role="tablist"] {
+  counter-reset: qx-tab; gap: 2px; width: fit-content; background: var(--track);
+  border: none !important; border-radius: 12px; padding: 3px;
+}
+.stTabs [role="tablist"]::before, .stTabs [role="tablist"]::after { display: none !important; }
+.stTabs [data-testid="stTab"] {
+  height: auto; padding: .5rem 1.2rem; border-radius: 9px; background: transparent;
+  color: var(--ink-2); transition: background .2s ease, box-shadow .2s ease;
+  display: flex; align-items: center;
+}
+.stTabs [data-testid="stTab"] p { font-size: .98rem; font-weight: 500; }
+.stTabs [data-testid="stTab"]::before {
+  counter-increment: qx-tab; content: counter(qx-tab, decimal-leading-zero);
+  font-family: var(--display); font-size: .78rem; font-weight: 600; margin-right: .5rem;
+  color: var(--faint); font-variant-numeric: tabular-nums;
+}
+.stTabs [data-testid="stTab"]:hover { background: rgba(255, 255, 255, .5); }
+.stTabs [data-testid="stTab"][aria-selected="true"] { background: var(--paper); box-shadow: var(--lift); }
+.stTabs [data-testid="stTab"][aria-selected="true"] p { color: var(--ink); font-weight: 600; }
+.stTabs [data-testid="stTab"][aria-selected="true"]::before { color: var(--teal); }
+.stTabs .react-aria-SelectionIndicator { display: none !important; }
+.stTabs [role="tabpanel"] { padding-top: 1.7rem; }
+
+/* ---- page and section headings */
+.qx-kicker {
+  font-family: var(--display); font-size: .76rem; font-weight: 600; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--teal);
+}
+.qx-h1 { font-family: var(--display); font-weight: 700; font-size: 2.05rem; color: var(--ink);
+  margin: .3rem 0 .45rem; line-height: 1.15; letter-spacing: -.022em; }
+.qx-lead { font-size: 1.04rem; color: var(--muted); max-width: 80ch; line-height: 1.5;
+  margin: 0 0 .9rem; }
+.qx-sec { display: flex; gap: .8rem; align-items: flex-start; margin: 0 0 1rem; }
+.qx-sec-n {
+  flex: none; font-family: var(--display); font-size: .82rem; font-weight: 700; color: var(--teal);
+  background: var(--teal-soft); border-radius: 999px; width: 1.75rem; height: 1.75rem;
+  display: flex; align-items: center; justify-content: center; margin-top: .05rem;
+}
+.qx-sec-t { font-family: var(--display); font-weight: 650; font-size: 1.28rem; color: var(--ink);
+  line-height: 1.25; letter-spacing: -.012em; }
+.qx-sec-c { font-size: .93rem; color: var(--muted); margin-top: .2rem; max-width: 92ch;
+  line-height: 1.45; }
+
+/* ---- panels: every section sits in one white rounded card */
+[class*="st-key-qxcard_"], [class*="st-key-fig_"], [data-testid="stForm"] {
+  background: var(--paper); border: none; border-radius: var(--r-panel); box-shadow: var(--shadow);
+  padding: 1.5rem 1.7rem 1.6rem; margin-top: .55rem;
+}
+[class*="st-key-fig_"] { padding: 1.2rem 1.3rem 1.3rem; margin: 0 0 .9rem; }
+[data-testid="stForm"] { padding: 1.4rem 1.6rem 1rem; }
+
+/* ---- metrics as tiles */
+[data-testid="stMetric"] {
+  background: var(--paper); border-radius: var(--r-tile); padding: 1rem 1.15rem .9rem;
+  box-shadow: var(--shadow); height: 100%;
+}
+[class*="st-key-qxcard_"] [data-testid="stMetric"] { background: var(--inset); box-shadow: none; }
+[data-testid="stMetricLabel"] p { font-size: .84rem; font-weight: 500; color: var(--muted); }
+[data-testid="stMetricValue"] {
+  font-family: var(--display); font-weight: 650; font-size: 1.9rem; color: var(--ink);
+  font-variant-numeric: tabular-nums; letter-spacing: -.015em;
+}
+
+/* ---- inset blocks, notes, chips, empty states */
+.qx-card { background: var(--inset); border-radius: var(--r-tile); padding: 1.1rem 1.25rem;
+  margin-top: .4rem; }
+.qx-note { display: flex; gap: .7rem; align-items: flex-start; border-radius: 14px;
+  padding: .8rem 1rem; font-size: .96rem; line-height: 1.45; margin: .35rem 0; }
+.qx-note::before { content: ""; flex: none; width: .5rem; height: .5rem; border-radius: 999px;
+  margin-top: .48rem; }
+.qx-note.ok { background: var(--teal-soft); color: #0B4A44; }
+.qx-note.ok::before { background: var(--teal); }
+.qx-note.info { background: var(--paper); color: var(--ink-2); box-shadow: var(--shadow); }
+[class*="st-key-qxcard_"] .qx-note.info { background: var(--inset); box-shadow: none; }
+.qx-note.info::before { background: var(--faint); }
+.qx-note.warn { background: var(--amber-soft); color: #6B3A06; }
+.qx-note.warn::before { background: var(--amber); }
+.qx-empty { border-radius: var(--r-tile); padding: 1.3rem 1.5rem; color: var(--muted);
+  background: var(--inset); margin-top: .9rem; }
+.qx-empty b { color: var(--ink); }
+.qx-chips { display: flex; flex-wrap: wrap; gap: .45rem; margin: .2rem 0 .3rem; }
+.qx-chip { font-family: var(--mono); font-size: .84rem; background: var(--teal-soft);
+  color: #0B4A44; border-radius: 999px; padding: .28rem .75rem; }
+.qx-chip.tool { font-family: var(--sans); font-weight: 600; }
+.qx-chip.tool::before { content: "✓ "; }
+.qx-chip.tool.off { background: var(--fill); color: var(--faint); text-decoration: line-through; }
+.qx-chip.tool.off::before { content: ""; }
+.qx-verdict { font-size: .95rem; color: var(--ink-2); margin-top: .7rem; }
+.qx-verdict b { color: var(--teal); font-weight: 600; }
+.qx-verdict b.bad { color: var(--rust); }
+.qx-subh { font-family: var(--display); font-weight: 650; font-size: 1.05rem; color: var(--ink);
+  margin: 1.3rem 0 .55rem; }
+.qx-subh span { font-family: var(--sans); font-weight: 400; font-size: .9rem; color: var(--muted);
+  margin-left: .5rem; }
+.qx-fig-k { font-family: var(--display); font-size: .74rem; font-weight: 600; letter-spacing: .12em;
+  color: var(--teal); text-transform: uppercase; }
+.qx-fig-t { font-family: var(--display); font-weight: 650; font-size: 1.1rem; color: var(--ink);
+  margin: .15rem 0 .7rem; letter-spacing: -.01em; }
+.qx-foot { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line);
+  font-size: .84rem; color: var(--faint); display: flex; justify-content: space-between;
+  gap: 1rem; flex-wrap: wrap; }
+.qx-lead code { font-size: .88rem; }
+
+/* ---- controls: radio as a segmented control, filled fields, tinted secondary buttons */
+[data-testid="stRadioGroup"] {
+  display: inline-flex; width: fit-content; gap: 2px; flex-wrap: wrap; background: var(--track);
+  border-radius: 10px; padding: 3px;
+}
+[data-testid="stRadioOption"] {
+  background: transparent; border: none; border-radius: 8px; padding: .38rem 1rem; margin: 0;
+  transition: background .2s ease, box-shadow .2s ease;
+}
+[data-testid="stRadioOption"] > div > div:not([data-testid]) { display: none; }  /* radio dot */
+[data-testid="stRadioOption"] p { font-weight: 500; color: var(--ink-2); }
+[data-testid="stRadioOption"]:hover { background: rgba(255, 255, 255, .5); }
+[data-testid="stRadioOption"][data-selected="true"] { background: var(--paper); box-shadow: var(--lift); }
+[data-testid="stRadioOption"][data-selected="true"] p { color: var(--ink); font-weight: 600; }
+[data-testid="stWidgetLabel"] p { font-size: .86rem; font-weight: 500; color: var(--muted); }
+[data-testid="stBaseButton-primary"], [data-testid="stBaseButton-primaryFormSubmit"] {
+  padding-left: 1.4rem; padding-right: 1.4rem; min-height: 2.6rem; border: none;
+  box-shadow: 0 1px 2px rgba(15, 118, 110, .2), 0 4px 12px rgba(15, 118, 110, .18);
+  transition: transform .15s ease, opacity .15s ease;
+}
+[data-testid="stBaseButton-secondary"] {
+  background: var(--teal-soft); border: none; color: var(--teal); min-height: 2.6rem;
+  transition: transform .15s ease, background .15s ease;
+}
+[data-testid="stBaseButton-secondary"]:hover { background: #D3E9E5; color: var(--teal); }
+[data-testid="stBaseButton-secondary"] p, [data-testid="stBaseButton-primary"] p,
+[data-testid="stBaseButton-primaryFormSubmit"] p { font-weight: 600; }
+[data-testid^="stBaseButton"]:active { transform: scale(.97); opacity: .9; }
+[data-testid="stDownloadButton"] button { background: var(--fill); border: none; color: var(--ink-2); }
+[data-testid="stExpander"] details { background: var(--inset); border: none; border-radius: 14px; }
+[data-testid="stExpander"] summary p { font-weight: 500; }
+[data-testid="stProgress"] > div > div > div > div { background: var(--teal); }
+[data-testid="stImage"] img { border-radius: 12px; }
+[data-testid="stMarkdownContainer"] .katex { font-size: 1.22rem; }
+[data-testid="stDataFrame"] { border-radius: 14px; overflow: hidden; }
+
+@media (max-width: 900px) { .qx-mast { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  .qx-mast .qx-bits.idle .qx-bit { animation: none; }
+  * { transition-duration: .01ms !important; }
+}

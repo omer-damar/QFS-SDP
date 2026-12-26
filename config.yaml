@@ -1,0 +1,87 @@
+# QFS-SDP deney yapılandırması — tüm deneyler buradan parametrelenir.
+seed: 42
+
+datasets: [CM1, KC1, PC1, JM1]
+data_versions:            # etiket = ARFF'in son sütunu, hatalı = 1 (data.py)
+  replication: promise    # Hat A: orijinal PROMISE (Borandağ 2019 Tablo 1 ile birebir)
+  main: mdp_clean_d2      # Hat B: Shepperd ve ark. 2013 temizliği, D''
+
+paths:
+  raw: data/raw
+  processed: data/processed
+  results: results
+
+cv:
+  n_splits: 2     # 5×2 tabakalı CV
+  n_repeats: 5
+
+preprocessing:
+  scaler: standard
+  smote: true     # yalnızca eğitim katında (imblearn Pipeline)
+  log1p: false    # çarpık dağılımlar için log(1+x); karar bekliyor (EDA bulgu 5)
+
+classifiers: [random_forest, logistic_regression, naive_bayes]
+
+fs_methods: [all_features, mutual_info, relieff, rfe, mvfs, qfs]
+k_features: 8     # klasik FS ve QFS için hedef özellik sayısı
+
+mvfs:                       # Borandağ ve ark. 2019; Weka 3.8 varsayılanları
+  min_votes: 3              # Hat B: 3/4 kuralı sabit
+  relieff_neighbors: 10
+  discretization: mdl       # Fayyad–Irani, IG ve SU için
+
+replication:                # Hat A: makale protokolü
+  enabled: true
+  classifiers: [naive_bayes, j48, ibk]
+  cv_folds: 10
+  n_top: [20, 15, 10, 5]
+  min_votes: [2, 3, 4]
+  metric: gm_w            # makaledeki GM = Weka "Weighted Avg."
+  protocols: [A1, A2]     # A1 = makale protokolü (seçim tüm veride), A2 = seçim katın içinde
+  paper_reference: data/reference/borandag2019_tables4_7.csv
+
+qfs:                        # Mücke ve ark. 2023
+  redundancy: mutual_info   # mutual_info | pearson
+  n_bins: 10                # MI için quantile kutu sayısı (Mücke B=20 kullanmış; küçük
+                            # eğitim katlarında 20x20 ortak tablo seyrek kalır)
+  epsilon: 1.0e-8           # Mücke 2023: alpha*I_i < epsilon ise Q_ii = mu
+                            # mu = max_ij Q_ij(alpha) (Mücke 2023), qubo.py'de hesaplanır
+  alpha: auto               # auto: hedef k için ikili arama
+  # alfa taraması k ekseninde: alfa* ≈ 0.97–0.995 olduğu için 0.1–0.9 ızgarası hep ≤1 metrik
+  # seçer; bunun yerine her k için alfa ikili aramayla bulunur (results/sweep/alpha_by_k.csv)
+  k_sweep: [1, 2, 3, 4, 6, 8, 10, 12, 15]
+  solver: simulated_annealing
+  sa:
+    num_reads: 100
+  qaoa:                     # AS2, yalnızca kavram kanıtı (CM1, tüm veri, MI ile ön-eleme)
+    dataset: CM1
+    prefilter_k: [10, 12]   # kubit sayısı
+    k_targets: [2, 3, 4, 5, 6]
+    reps: [1, 2, 3]
+    maxiter: 300            # COBYLA
+    shots: 4096
+    n_restarts: 3           # 1. başlangıç doğrusal rampa (TQA), diğerleri rastgele
+  sa_vs_exact:              # AS2: SA, 21 metrikli tam problemlerde kesin çözümle (2^21)
+    k_targets: [4, 8, 12]
+
+qml:                        # AS4: QFS -> VQC (Acar & Yılmaz 2021 devresi), PennyLane default.qubit
+  enabled: true
+  n_qubits: 4               # = QFS ile seçilen metrik sayısı
+  n_layers: 6               # makaledeki varyasyonel katman sayısı
+  datasets: [CM1, PC1, KC1, JM1]
+  max_train_samples: 600    # SMOTE sonrası eğitim katından tabakalı alt örneklem (süre sınırı)
+  epochs: 20
+  learning_rate: 0.05       # makale 0.0002 (daha büyük hibrit ağ içinde)
+  batch_size: 64
+  compare_with: [random_forest, logistic_regression, naive_bayes]
+
+metrics: [auc, mcc, f1, pd, pf, gm, gm_w, n_features, runtime]
+
+own_code:                   # kendi kodumuzun NASA tarzı ölçümü (radon) ve risk sıralaması
+  paths: [src/qfs_sdp, experiments, app]
+  top_n: 10
+
+stats:                      # Demšar 2006: bloklar = veri seti × sınıflandırıcı (12)
+  alpha: 0.05
+  metrics: [auc, mcc]
+  control: qfs              # Holm ve Wilcoxon testlerinde kontrol yöntemi

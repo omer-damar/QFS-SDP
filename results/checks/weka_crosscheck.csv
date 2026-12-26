@@ -1,0 +1,17 @@
+dataset,ranker,max_abs_merit_diff,ranking_identical,top20_identical,top15_identical,top10_identical,top5_identical
+CM1,IG,4.9315953393087864e-05,True,True,True,True,True
+CM1,SU,4.696573490654832e-05,True,True,True,True,True
+CM1,RLF,4.7817074750556784e-06,True,True,True,True,True
+CM1,CO,4.905039686523005e-05,True,True,True,True,True
+JM1,IG,4.7950637970903265e-05,True,True,True,True,True
+JM1,SU,4.819641504592159e-05,True,True,True,True,True
+JM1,RLF,4.904991415723842e-08,True,True,True,True,True
+JM1,CO,4.407872961809112e-05,True,True,True,True,True
+KC1,IG,4.62502630943773e-05,True,True,True,True,True
+KC1,SU,4.6480470199873614e-05,True,True,True,True,True
+KC1,RLF,4.837995890615357e-07,True,True,True,True,True
+KC1,CO,4.983901481570019e-06,True,True,True,True,True
+PC1,IG,4.3407424882537654e-05,True,True,True,True,True
+PC1,SU,4.732668043099658e-05,True,True,True,True,True
+PC1,RLF,4.905320108959665e-07,True,True,True,True,True
+PC1,CO,4.910976836094982e-06,True,True,True,True,True

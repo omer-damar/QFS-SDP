@@ -1,0 +1,3 @@
+metric,statistic,p_value,iman_davenport_f,iman_davenport_p,n_blocks,n_methods,nemenyi_cd
+auc,11.95238,0.03545,2.73637,0.02807,12,6,2.1765
+mcc,7.80952,0.16705,1.64599,0.16332,12,6,2.1765
