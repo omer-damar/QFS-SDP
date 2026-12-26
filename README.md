@@ -88,20 +88,22 @@ Fark varsa olası nedeni yazılır: açılan makrolar, `#ifdef` blokları, birle
 ## Yöntem
 
 ```mermaid
-flowchart LR
-    A["NASA verisi<br/>CM1, KC1, PC1, JM1"] --> B["5×2 tabakalı<br/>çapraz doğrulama"]
-    subgraph T["Yalnızca eğitim katında öğrenilir"]
-        C["Eksik değer<br/>ve ölçekleme"] --> D["Özellik seçimi<br/>QFS, MI, ReliefF, RFE, MVFS"]
-        D --> E["SMOTE"] --> F["Sınıflandırıcı<br/>RF, LR, NB"]
-    end
+flowchart TB
+    A["<b>NASA verisi</b><br/>CM1, KC1, PC1, JM1"] --> B["<b>5×2 tabakalı çapraz doğrulama</b>"]
     B --> C
-    F --> G["Test katı<br/>AUC, MCC, F1, GM"]
-    G --> H["Friedman ve<br/>Nemenyi testleri"]
+    subgraph T["Yalnızca eğitim katında öğrenilir"]
+        C["<b>Ön işleme</b><br/>eksik değer, ölçekleme"] --> D["<b>Özellik seçimi</b><br/>QFS, MI, ReliefF, RFE, MVFS"]
+        D --> E["<b>SMOTE ve sınıflandırıcı</b><br/>RF, LR, NB"]
+    end
+    E --> G["<b>Test katında ölçüm</b><br/>AUC, MCC, F1, GM"]
+    G --> H["<b>İstatistik</b><br/>Friedman ve Nemenyi testleri"]
 ```
 
 Özellik seçimi, Mücke ve arkadaşlarının (2023) QUBO formülüyle yapılır:
 
-$$Q(x,\alpha) = -\alpha \sum_i I_i x_i + (1-\alpha) \sum_{i,j} R_{ij} x_i x_j, \qquad x_i \in \{0,1\}$$
+```math
+Q(x,\alpha) = -\alpha \sum_i I_i x_i + (1-\alpha) \sum_{i,j} R_{ij} x_i x_j, \qquad x_i \in \{0,1\}
+```
 
 - **I<sub>i</sub> (önem):** metriğin hata etiketiyle paylaştığı bilgi.
 - **R<sub>ij</sub> (tekrar):** iki metriğin birbiriyle paylaştığı bilgi.
